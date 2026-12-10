@@ -9,17 +9,17 @@ const wordCount = document.getElementById("wordCount");
 const pitchForm = document.getElementById("pitchForm");
 
 // NEST BACKEND URL
-const API_URL = "https://YOUR-NEST-APP-URL/submit-idea";
+const API_URL = "https://my nest url/submit-idea";
 
-// GET THE ORIGINAL SLACK CHANNEL
+
 const channel = new URLSearchParams(window.location.search).get("channel");
 
-// Count words
+
 function countWords(text) {
     return text.trim().split(/\s+/).filter(word => word.length > 0).length;
 }
 
-// Show the office after the welcome animation
+
 setTimeout(() => {
     welcome.style.display = "none";
     office.style.display = "block";
@@ -28,7 +28,7 @@ setTimeout(() => {
     cat.style.display = "block";
 }, 2500);
 
-// Click the office cat
+
 cat.addEventListener("click", () => {
     cat.style.opacity = "0";
     cat.style.pointerEvents = "none";
@@ -39,19 +39,19 @@ cat.addEventListener("click", () => {
     }, 5000);
 });
 
-// Prevent pasting into the description
+
 description.addEventListener("paste", (e) => {
     e.preventDefault();
     alert("Please use your own creativity and write your idea. Don't paste!");
 });
 
-// Prevent dropping copied text into the description
+
 description.addEventListener("drop", (e) => {
     e.preventDefault();
     alert("Please use your own creativity and write your idea. Don't paste!");
 });
 
-// Prevent cutting and copying from the description
+
 description.addEventListener("copy", (e) => {
     e.preventDefault();
 });
@@ -60,13 +60,13 @@ description.addEventListener("cut", (e) => {
     e.preventDefault();
 });
 
-// 100 word limit counter
+
 description.addEventListener("input", () => {
     const words = countWords(description.value);
     wordCount.textContent = `${words} / 100 words`;
 });
 
-// Submit the idea to the backend
+
 pitchForm.addEventListener("submit", async (e) => {
     e.preventDefault();
 
@@ -77,26 +77,26 @@ pitchForm.addEventListener("submit", async (e) => {
 
     const words = countWords(descriptionText);
 
-    // Check the word limit
+
     if (words > 100) {
         alert("Description must be maximum 100 words.");
         description.focus();
         return;
     }
 
-    // Check required fields
+
     if (!ysws || !hook || !descriptionText) {
         alert("Please fill in all required fields.");
         return;
     }
 
-    // Make sure the website was opened from Slack
+
     if (!channel) {
         alert("Please open Mr.pitch using the button in your Slack channel.");
         return;
     }
 
-    // Prevent multiple submissions
+
     const submitButton = pitchForm.querySelector('[type="submit"]');
     submitButton.disabled = true;
     submitButton.textContent = "Submitting...";
@@ -116,7 +116,7 @@ pitchForm.addEventListener("submit", async (e) => {
             })
         });
 
-        // Read the response safely
+
         const responseText = await response.text();
 
         let result;
