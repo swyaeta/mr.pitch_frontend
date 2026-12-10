@@ -8,8 +8,11 @@ const description = document.getElementById("description");
 const wordCount = document.getElementById("wordCount");
 const pitchForm = document.getElementById("pitchForm");
 
-// Backend endpoint
-const API_URL = "/submit-idea";
+// NEST BACKEND URL
+const API_URL = "https://YOUR-NEST-APP-URL/submit-idea";
+
+// GET THE ORIGINAL SLACK CHANNEL
+const channel = new URLSearchParams(window.location.search).get("channel");
 
 // Count words
 function countWords(text) {
@@ -48,7 +51,7 @@ description.addEventListener("drop", (e) => {
     alert("Please use your own creativity and write your idea. Don't paste!");
 });
 
-// Prevent cutting and copying from the description (optional)
+// Prevent cutting and copying from the description
 description.addEventListener("copy", (e) => {
     e.preventDefault();
 });
@@ -87,6 +90,12 @@ pitchForm.addEventListener("submit", async (e) => {
         return;
     }
 
+    // Make sure the website was opened from Slack
+    if (!channel) {
+        alert("Please open Mr.pitch using the button in your Slack channel.");
+        return;
+    }
+
     // Prevent multiple submissions
     const submitButton = pitchForm.querySelector('[type="submit"]');
     submitButton.disabled = true;
@@ -99,6 +108,7 @@ pitchForm.addEventListener("submit", async (e) => {
                 "Content-Type": "application/json"
             },
             body: JSON.stringify({
+                channel,
                 ysws,
                 hook,
                 description: descriptionText,
@@ -106,7 +116,18 @@ pitchForm.addEventListener("submit", async (e) => {
             })
         });
 
-        const result = await response.json();
+        // Read the response safely
+        const responseText = await response.text();
+
+        let result;
+
+        try {
+            result = JSON.parse(responseText);
+        } catch {
+            throw new Error(
+                "The backend returned HTML instead of JSON. Check your Nest backend URL."
+            );
+        }
 
         if (!response.ok) {
             throw new Error(
