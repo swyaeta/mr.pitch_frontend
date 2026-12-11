@@ -8,7 +8,7 @@ const description = document.getElementById("description");
 const wordCount = document.getElementById("wordCount");
 const pitchForm = document.getElementById("pitchForm");
 
-const API_URL = "https://mrpitchoffice.hackclub.app/submit-idea";
+const API_URL = "https://agents-atlantic-depth-athletes.trycloudflare.com/submit-idea";
 
 
 const channel = new URLSearchParams(window.location.search).get("channel");
