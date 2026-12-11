@@ -8,8 +8,7 @@ const description = document.getElementById("description");
 const wordCount = document.getElementById("wordCount");
 const pitchForm = document.getElementById("pitchForm");
 
-// NEST BACKEND URL
-const API_URL = "https://my nest url/submit-idea";
+const API_URL = "https://mrpitchoffice.hackclub.app/submit-idea";
 
 
 const channel = new URLSearchParams(window.location.search).get("channel");
