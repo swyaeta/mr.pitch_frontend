@@ -8,7 +8,7 @@ const description = document.getElementById("description");
 const wordCount = document.getElementById("wordCount");
 const pitchForm = document.getElementById("pitchForm");
 
-const API_URL = "https://yesterday-channels-fare-asbestos.trycloudflare.com/submit-idea";
+const API_URL = "https://fcc-samba-symphony-kai.trycloudflare.com/submit-idea";
 
 
 const channel = new URLSearchParams(window.location.search).get("channel");
