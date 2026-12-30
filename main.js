@@ -61,8 +61,8 @@ description.addEventListener("cut", (e) => {
 
 
 description.addEventListener("input", () => {
-    const words = countWords(description.value);
-    wordCount.textContent = `${words} / 100 words`;
+    const characters = description.value.length;
+    wordCount.textContent = `${characters} / 1000 characters`;
 });
 
 
@@ -74,11 +74,11 @@ pitchForm.addEventListener("submit", async (e) => {
     const descriptionText = description.value.trim();
     const link = document.getElementById("link").value.trim();
 
-    const words = countWords(descriptionText);
+    const characters = descriptionText.length;
 
 
-    if (words > 100) {
-        alert("Description must be maximum 100 words.");
+    if (characters > 1000) {
+        alert("Description must be maximum 1000 characters.");
         description.focus();
         return;
     }
@@ -137,7 +137,7 @@ pitchForm.addEventListener("submit", async (e) => {
         alert(result.message || "Your idea has been submitted successfully!");
 
         pitchForm.reset();
-        wordCount.textContent = "0 / 100 words";
+        wordCount.textContent = "0 / 1000 characters";
 
     } catch (error) {
         console.error("Submission error:", error);
